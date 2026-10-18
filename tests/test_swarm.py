@@ -26,7 +26,7 @@ def check(name, cond, detail=""):
 # vote parsing: markdown noise, missing keys, confidence letter
 body = """**Independent lane** summary
 
-VOTE WORK=cre-uk-intel-decision-tool
+VOTE WORK=decision-tool
 **VOTE COMPANY**: usage-ledger+approvals
 VOTE A = `neither`
 CHANGED=yes: moved COMPANY after reading the matrix
@@ -35,7 +35,7 @@ CONFIDENCE=M
 reasoning follows...
 """
 v = swarm.parse_votes(body, ["WORK", "COMPANY", "A", "D"])
-check("vote plain", v["WORK"] == "cre-uk-intel-decision-tool")
+check("vote plain", v["WORK"] == "decision-tool")
 check("vote bold key", v["COMPANY"] == "usage-ledger+approvals")
 check("vote backticks", v["A"] == "neither")
 check("vote missing", v["D"] == "(missing)")
@@ -44,12 +44,12 @@ check("confidence", v["confidence"] == "M")
 
 # tally ignores undelivered lanes and normalises on the first token, lowercase
 index = {
-    "a": {"delivered": True, "votes": {"WORK": "cre-uk-intel-decision-tool", "COMPANY": "usage-ledger+approvals"}},
-    "b": {"delivered": True, "votes": {"WORK": "Cre-uk-intel-decision-tool (second)", "COMPANY": "other:usage-ledger-probe"}},
+    "a": {"delivered": True, "votes": {"WORK": "decision-tool", "COMPANY": "usage-ledger+approvals"}},
+    "b": {"delivered": True, "votes": {"WORK": "Decision-tool (second)", "COMPANY": "other:usage-ledger-probe"}},
     "c": {"delivered": False},
 }
 t = swarm.tally(index, ["WORK", "COMPANY"])
-check("tally work", t["WORK"] == {"cre-uk-intel-decision-tool": 2})
+check("tally work", t["WORK"] == {"decision-tool": 2})
 check("tally company", t["COMPANY"] == {"usage-ledger+approvals": 1, "other:usage-ledger-probe": 1})
 
 # rendering: tokens replaced, unknown tokens left visible, no stray braces from JSON-like text
